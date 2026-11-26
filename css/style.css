@@ -1,0 +1,115 @@
+:root{--brand:#0B5F66;--brand2:#13898F;--soft:#E6F3F4;--bg:#F4F7FB;--ink:#1D2B3A;--muted:#6B7A8C;--line:#DDE4EC;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;padding-top:env(safe-area-inset-top,0px)}
+button,input,select{font-family:inherit;font-size:15px;min-height:42px}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+h2{font-size:18px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+select,input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.narrow{max-width:360px}
+
+/* Header */
+.top{background:var(--brand);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}
+.roles{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.roles button{background:none;border:0;color:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;min-height:32px}
+.roles button.on{background:#fff;color:var(--brand)}
+
+/* Navigasi: bawah di HP, sidebar di desktop */
+nav.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+nav.side{display:none}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:11px;font-weight:600;min-height:52px}
+nav button.on{color:var(--brand)}
+nav .ic{font-size:18px}
+.role-k .p-only,.role-p .k-only{display:none!important}
+
+main{padding:14px 14px 100px;max-width:1100px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+
+/* Kader: kartu screening */
+.phone{max-width:390px;margin:0 auto 12px;padding:0;overflow:hidden}
+.ph{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:18px 18px 16px}
+.ph b{font-size:18px;display:block}
+.ph small{opacity:.9;font-size:12px}
+.pb{padding:14px}
+.drop{border:2px dashed #b9c6d4;border-radius:12px;padding:22px 12px;text-align:center;background:#fff;cursor:pointer;margin:6px 0 12px}
+.drop .cam{font-size:30px}
+.drop b{display:block;margin-top:4px}
+#preview{max-width:100%;max-height:200px;border-radius:10px;margin-top:10px;display:none}
+.btn{width:100%;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:600}
+.btn:disabled{opacity:.45}
+.btn-o{background:#fff;color:var(--brand);border:1.5px solid var(--brand);border-radius:8px;padding:10px 14px;font-weight:600}
+.btn-o.block{width:100%;margin-top:12px}
+.btn-s{background:#2E7D32;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600}
+.btn-d{background:#fff;color:#C62828;border:1.5px solid #C62828;border-radius:8px;padding:9px 14px;font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;width:0;background:var(--brand);transition:width .4s}
+.res{border-left:5px solid var(--line);background:var(--soft);border-radius:10px;padding:14px;margin-top:12px}
+.res p{margin:8px 0}
+.kader-grid{display:grid;gap:12px}
+
+/* Tag status */
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.Normal{background:#388E3C}.Ringan{background:#FBC02D;color:#222}.Sedang{background:#F57C00}.Berat{background:#D32F2F}
+.st-m{background:#90A4AE}.st-ok{background:#2E7D32}.st-no{background:#C62828}
+
+/* Puskesmas: dasbor */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi small{color:var(--muted);font-size:12px}
+.kpi b{display:block;font-size:24px;margin-top:4px}
+.tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#F7F9FB;color:var(--muted);font-size:12px;font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* Persetujuan */
+.req{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.req .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.req .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.print-btn{width:auto;margin-top:12px;padding:10px 16px}
+.surat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;line-height:1.6;white-space:pre-wrap;font-family:Georgia,"Times New Roman",serif;font-size:13px;margin-top:12px}
+
+/* Riwayat */
+.row2{display:grid;gap:12px}
+.chart{display:flex;align-items:flex-end;gap:16px;height:170px;padding:24px 4px 4px}
+.chart>div{flex:1;background:var(--brand);border-radius:6px 6px 0 0;position:relative}
+.chart>div.hi{background:#D32F2F}
+.chart span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;font-weight:600}
+.axis{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.axis div{flex:1;text-align:center}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tl>div{margin-bottom:12px}
+.tl small{display:block;color:var(--muted);margin-top:3px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:18px 0 4px}
+
+/* Cetak */
+@media print{
+  body *{visibility:hidden}
+  #suratBox,#suratBox *{visibility:visible}
+  #suratBox{position:absolute;left:0;top:0;width:100%;border:0}
+  .top,nav,.print-btn{display:none!important}
+}
+
+/* Desktop: sidebar seperti desain Figma */
+@media(min-width:900px){
+  nav.bottom{display:none}
+  nav.side{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:200px;background:#fff;border-right:1px solid var(--line);padding:14px 10px;z-index:9}
+  nav.side .logo{font-weight:800;font-size:22px;color:var(--brand);padding:6px 10px 18px}
+  nav.side button{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;font-size:14px;padding:10px 12px;border-radius:8px;min-height:40px;text-align:left}
+  nav.side button.on{background:var(--soft)}
+  .top{margin-left:200px}
+  main{margin-left:200px;max-width:none;padding:22px 26px}
+  .foot{margin-left:200px}
+  .phone{margin:0}
+  .kader-grid{grid-template-columns:390px 390px;align-items:start}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .row2{grid-template-columns:1fr 1fr}
+}

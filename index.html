@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="VITA: Vital Information and Tracking Application untuk screening retinopati diabetik">
+<title>VITA - Vital Information and Tracking Application</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="role-k">
+<header class="top">
+  <div class="brand">VITA</div>
+  <div class="roles">
+    <button id="rK" class="on" data-role="k">Kader</button>
+    <button id="rP" data-role="p">Puskesmas</button>
+  </div>
+</header>
+
+<nav class="side">
+  <div class="logo">VITA</div>
+  <button class="k-only on" data-v="scr"><span class="ic">📷</span><span>Screening</span></button>
+  <button class="p-only" data-v="dash"><span class="ic">🏠</span><span>Dasbor</span></button>
+  <button class="p-only" data-v="rujuk"><span class="ic">📄</span><span>Rujukan</span></button>
+  <button class="p-only" data-v="riw"><span class="ic">📈</span><span>Riwayat</span></button>
+</nav>
+
+<main>
+  <!-- KADER: SCREENING -->
+  <section class="view on k-only" id="scr">
+    <div class="kader-grid">
+      <div class="phone card">
+        <div class="ph"><b>Screening Fundus</b><small id="phSub"></small></div>
+        <div class="pb">
+          <label for="selPasien">Pasien</label>
+          <select id="selPasien"></select>
+          <div class="drop" id="dropZone">
+            <div class="cam">📷</div>
+            <b>Ambil atau unggah foto fundus</b>
+            <span class="muted">Pastikan pupil terlihat jelas</span>
+            <img id="preview" alt="Pratinjau foto fundus">
+          </div>
+          <input type="file" id="file" accept="image/*" capture="environment" hidden>
+          <button class="btn" id="btnAnalisis" disabled>Analisis dengan AI</button>
+          <div class="bar"><span id="prog"></span></div>
+          <p class="note" id="aiStatus"></p>
+          <div id="hasil" class="res hidden"></div>
+        </div>
+      </div>
+      <div class="phone card">
+        <div class="ph"><b>Tambah Pasien Baru</b><small>Data dasar untuk screening</small></div>
+        <div class="pb">
+          <label for="pNama">Nama</label><input id="pNama" placeholder="Nama lengkap">
+          <label for="pUsia">Usia</label><input id="pUsia" type="number" placeholder="Tahun">
+          <label for="pAlamat">Alamat</label><input id="pAlamat" placeholder="Kelurahan / desa">
+          <label for="pHba">HbA1c terakhir (%)</label><input id="pHba" type="number" step="0.1" placeholder="contoh 8.5">
+          <button class="btn-o block" id="btnTambah">Simpan pasien</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUSKESMAS: DASBOR -->
+  <section class="view p-only" id="dash">
+    <h2>Ringkasan Screening</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="tbl-wrap"><table id="tblPrioritas"></table></div>
+  </section>
+
+  <!-- PUSKESMAS: PERSETUJUAN RUJUKAN -->
+  <section class="view p-only" id="rujuk">
+    <h2>Persetujuan Surat Rujukan</h2>
+    <div id="listRujuk"></div>
+    <button class="btn print-btn hidden" id="btnCetak">Cetak / simpan PDF</button>
+    <div id="suratBox" class="surat hidden"></div>
+  </section>
+
+  <!-- PUSKESMAS: RIWAYAT -->
+  <section class="view p-only" id="riw">
+    <h2 id="rwJudul">Riwayat dan Tracking</h2>
+    <div class="card">
+      <label for="rwPasien">Pilih pasien</label>
+      <select id="rwPasien" class="narrow"></select>
+    </div>
+    <div id="rwBody"></div>
+  </section>
+
+  <p class="foot">VITA Health Check · 2026</p>
+</main>
+
+<nav class="bottom">
+  <button class="k-only on" data-v="scr"><span class="ic">📷</span><span>Screening</span></button>
+  <button class="p-only" data-v="dash"><span class="ic">🏠</span><span>Dasbor</span></button>
+  <button class="p-only" data-v="rujuk"><span class="ic">📄</span><span>Rujukan</span></button>
+  <button class="p-only" data-v="riw"><span class="ic">📈</span><span>Riwayat</span></button>
+</nav>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
